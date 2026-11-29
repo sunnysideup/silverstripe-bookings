@@ -93,7 +93,7 @@ class OpenAction extends Handler
     public function open(HTTPRequest $request)
     {
         $records = $this->getRecords();
-        $response = new HTTPBulkToolsResponse(true, $this->gridField);
+        $response = HTTPBulkToolsResponse::create(true, $this->gridField);
 
         try {
             foreach ($records as $record) {

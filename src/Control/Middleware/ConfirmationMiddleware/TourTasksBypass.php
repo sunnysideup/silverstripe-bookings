@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Bookings\Control\Middleware\ConfirmationMiddleware;
 
 use SilverStripe\Control\HTTPRequest;
@@ -19,9 +21,6 @@ class TourTasksBypass implements Bypass
     public function checkRequestForBypass(HTTPRequest $request)
     {
         $url = $request->getUrl();
-        if (strpos((string) $url, 'tourreport')) {
-            return true;
-        }
-        return false;
+        return (bool) strpos((string) $url, 'tourreport');
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Bookings\Forms\Fields;
 
 use SilverStripe\Forms\DropdownField;

@@ -63,7 +63,7 @@ class TourBookingForm extends Form
         );
 
         $column1->push(
-            $guestsField = NumericField::create('TotalNumberOfGuests', 'Tell us how many people you\'d like to bring?')
+            $guestsField = NumericField::create('TotalNumberOfGuests', "Tell us how many people you'd like to bring?")
                 ->addExtraClass('always-show')
                 ->setScale(0)
         );
@@ -99,7 +99,7 @@ class TourBookingForm extends Form
                 $referralOptionsField = CheckboxSetField::create(
                     'ReferralOptions',
                     'How did you hear about our tours?',
-                    $referralOptions->sort('SortOrder', 'ASC')->map('ID', 'Title')
+                    $referralOptions->sort(['SortOrder' => 'ASC'])->map('ID', 'Title')
                 );
 
                 $column2->push(

@@ -87,8 +87,7 @@ class TourBookingsAdmin extends ModelAdmin
             //This is just a precaution to ensure we got a GridField from dataFieldByName() which you should have
             if ($gridField && $gridField instanceof GridField) {
                 $gridFieldConfig = $gridField->getConfig();
-                $bmConfig = (new BulkManager([], false))
-                    ->addBulkAction(EditHandler::class)
+                $bmConfig = BulkManager::create([], false)->addBulkAction(EditHandler::class)
                     ->addBulkAction(CloseAction::class)
                     ->addBulkAction(OpenAction::class);
                 $gridFieldConfig->addComponent($bmConfig);
@@ -104,21 +103,12 @@ class TourBookingsAdmin extends ModelAdmin
                 $toursList1 = $fields->fieldByName('Sunnysideup-Bookings-Model-Tour');
                 $fields->removeByName('Sunnysideup-Bookings-Model-Tour');
 
-                $toursList2 = new GridField(
-                    'Sunnysideup-Bookings-Model-Tour-Todays',
-                    '',
-                    Tour::get()->filter(['Date' => date('Y-m-d')]),
-                    GridFieldConfig_RecordEditor::create()
-                );
+                $toursList2 = GridField::create('Sunnysideup-Bookings-Model-Tour-Todays', '', Tour::get()->filter(['Date' => date('Y-m-d')]), GridFieldConfig_RecordEditor::create());
                 $toursList2->setForm($form);
 
                 $fields->insertAfter(
                     'Sunnysideup-Bookings-Model-Tour-All',
-                    new TabSet(
-                        'ToursSetInner',
-                        new Tab('TodayTours', "Today's Tours", $toursList2),
-                        new Tab('UpcomingTours', 'All Upcoming Tours', $toursList1)
-                    )
+                    TabSet::create('ToursSetInner', Tab::create('TodayTours', "Today's Tours", $toursList2), Tab::create('UpcomingTours', 'All Upcoming Tours', $toursList1))
                 );
 
                 $tourBookingPage = TourBookingPage::get()->first();

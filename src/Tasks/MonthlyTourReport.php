@@ -5,7 +5,6 @@ namespace Sunnysideup\Bookings\Tasks;
 use DateTime;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\Email\Email;
-use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
@@ -35,6 +34,7 @@ class MonthlyTourReport extends BuildTask
         You can specify alternative dates using - ?yearmonth=2011-11';
 
     protected $startDate = '';
+
     protected $endDate = '';
 
     /**
@@ -96,7 +96,7 @@ class MonthlyTourReport extends BuildTask
     {
         $monthStart = null;
         $monthEnd = null;
-        if ($input) {
+        if ($input instanceof InputInterface) {
             $yearMonth = $input->getOption('yearmonth') ?: date('Y-m');
             if ($yearMonth) {
                 $monthTs = strtotime((string) $yearMonth . '-01');
@@ -104,10 +104,10 @@ class MonthlyTourReport extends BuildTask
                 $monthEnd = new DateTime('last day of ' . date('F', $monthTs) . ' ' . date('Y', $monthTs));
             }
         }
-        if (!$monthStart) {
+        if (!$monthStart instanceof DateTime) {
             $monthStart = new DateTime('first day of last month');
         }
-        if (!$monthEnd) {
+        if (!$monthEnd instanceof DateTime) {
             $monthEnd = new DateTime('last day of last month');
         }
         $this->startDate = $monthStart->format('Y-m-d');

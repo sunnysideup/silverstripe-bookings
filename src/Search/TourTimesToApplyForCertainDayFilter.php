@@ -32,7 +32,7 @@ class TourTimesToApplyForCertainDayFilter extends ExactMatchFilter
                 if (! empty($value['Day']) && ! empty($value['Month']) && ! empty($value['Year'])) {
                     $this->value = $value['Year'] . '-' . $value['Month'] . '-' . $value['Day'];
 
-                    return;
+                    return null;
                 }
                 // return nothing (so checks below don't fail on an empty array)
                 return $query;
@@ -49,11 +49,11 @@ class TourTimesToApplyForCertainDayFilter extends ExactMatchFilter
                 try {
                     $date = new DateTime($value);
                     $value = $date->Format('Y-m-d');
-                } catch (Exception $exception) {
+                } catch (Exception) {
                     return $query;
                 }
             }
-            $date = new DBDate();
+            $date = DBDate::create();
             $date->setValue($value);
             $formattedDate = $date->format('y-MM-dd');
             $dateTS = strtotime((string) $formattedDate);

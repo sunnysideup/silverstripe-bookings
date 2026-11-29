@@ -4,7 +4,6 @@ namespace Sunnysideup\Bookings\Model;
 
 use Dynamic\CountryDropdownField\Fields\CountryDropdownField;
 use SilverStripe\Control\Director;
-use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\DropdownField;
@@ -201,7 +200,7 @@ class Booking extends TourBaseClass
         return _t('Booking.SINGULAR_NAME', 'Booking');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('Booking.PLURAL_NAME', 'Bookings');
     }

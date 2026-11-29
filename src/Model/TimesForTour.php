@@ -2,7 +2,6 @@
 
 namespace Sunnysideup\Bookings\Model;
 
-use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\ORM\FieldType\DBTime;
 
 /**
@@ -105,7 +104,7 @@ class TimesForTour extends TourBaseClass
         return _t('TimesForTour.SINGULAR_NAME', 'Tour Time');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('TimesForTour.PLURAL_NAME', 'Tour Times');
     }

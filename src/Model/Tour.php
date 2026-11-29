@@ -9,7 +9,6 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\DropdownField;
-use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
 use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\FieldType\DBBoolean;
 use SilverStripe\ORM\FieldType\DBField;
@@ -210,7 +209,7 @@ class Tour extends TourBaseClass
         return _t('Tour.SINGULAR_NAME', 'Tour');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('Tour.PLURAL_NAME', 'Tours');
     }

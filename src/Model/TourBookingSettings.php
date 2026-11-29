@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\Bookings\Model;
 
+use Exception;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\DropdownField;
@@ -9,7 +10,6 @@ use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\NumericField;
-use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Security\Group;
@@ -18,7 +18,6 @@ use SilverStripe\Security\Permission;
 use Sunnysideup\Bookings\Cms\TourBookingsAdmin;
 use Sunnysideup\Bookings\Cms\TourBookingsConfig;
 use SunnySideUp\EmailReminder\Cms\EmailReminderModelAdmin;
-use SunnySideUp\EmailReminder\Model\EmailReminderEmailRecord;
 use SunnySideUp\EmailReminder\Model\EmailReminderNotificationSchedule;
 use Sunnysideup\GoogleCalendarInterface\GoogleCalendarInterface;
 use Sunnysideup\PermissionProvider\Api\PermissionProviderFactory;
@@ -148,7 +147,7 @@ class TourBookingSettings extends TourBaseClass
         return _t('TourBookingSettings.SINGULAR_NAME', 'Tour Booking Settings');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('TourBookingSettings.PLURAL_NAME', 'Tour Booking Settings');
     }
@@ -160,7 +159,7 @@ class TourBookingSettings extends TourBaseClass
 
     public static function inst()
     {
-        $obj = DataObject::get_one(TourBookingSettings::class);
+        $obj = TourBookingSettings::get()->setUseCache(true)->first();
         if (null === $obj) {
             $obj = TourBookingSettings::create();
             $obj->write();
@@ -175,7 +174,7 @@ class TourBookingSettings extends TourBaseClass
 
     public function canCreate($member = null, $context = [])
     {
-        return !(bool) DataObject::get_one(static::class);
+        return !(bool) static::get()->setUseCache(true)->first();
     }
 
     public function canView($member = null, $context = [])
@@ -275,9 +274,7 @@ class TourBookingSettings extends TourBaseClass
         $rightFieldDescriptions = $this->Config()->get('field_labels_right');
         foreach ($rightFieldDescriptions as $field => $desc) {
             $formField = $fields->DataFieldByName($field);
-            if (null === $formField) {
-                $formField = $fields->DataFieldByName($field . 'ID');
-            }
+            $formField ??= $fields->DataFieldByName($field . 'ID');
             if (null !== $formField) {
                 $formField->setDescription($desc);
             }
@@ -328,7 +325,7 @@ class TourBookingSettings extends TourBaseClass
                 'Waitlist Success Message'
             )->setDescription(
                 'Message displayed after the customer joining the Waitlist successfully.'
-                    . '<br/>Use [first_name] for displaying customer\'s first name. E.g. THANKS [first_name]! YOU\'RE WAITLISTED FOR THE FOLLOWING TOURS:'
+                    . "<br/>Use [first_name] for displaying customer's first name. E.g. THANKS [first_name]! YOU'RE WAITLISTED FOR THE FOLLOWING TOURS:"
             )
         );
 
@@ -342,7 +339,7 @@ class TourBookingSettings extends TourBaseClass
             }
             try {
                 $link = $calendar->getAuthLink();
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $link = 'Error authentication with Google' . print_r($e, 1);
             }
 
@@ -368,7 +365,7 @@ class TourBookingSettings extends TourBaseClass
         $emailFields = $this->Config()->get('email_fields');
         foreach ($emailFields as $field) {
             $formField = $fields->DataFieldByName($field);
-            $fields->addFieldsToTab(
+            $fields->addFieldToTab(
                 'Root.Emails',
                 $formField
             );
@@ -395,7 +392,7 @@ class TourBookingSettings extends TourBaseClass
             if ($formField instanceof HTMLEditorField) {
                 $formField->setRows(10);
             }
-            $fields->addFieldsToTab(
+            $fields->addFieldToTab(
                 'Root.Messages',
                 $formField
             );

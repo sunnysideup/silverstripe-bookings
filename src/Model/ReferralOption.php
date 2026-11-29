@@ -61,7 +61,7 @@ class ReferralOption extends TourBaseClass
         return _t(self::class . '.SINGULAR_NAME', 'Referral Option');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t(self::class . '.PLURAL_NAME', 'Referral Options');
     }

@@ -4,7 +4,6 @@ namespace Sunnysideup\Bookings\Pages;
 
 use Page;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\ORM\DataObject;
 
 /**
  * Class \Sunnysideup\Bookings\Pages\TourBookingPage
@@ -35,7 +34,7 @@ class TourBookingPage extends Page
             $actionToTest = explode('/', $action)[0];
         }
         if (null === $actionToTest || isset($allowedActions[$actionToTest])) {
-            $obj = DataObject::get_one(TourBookingPage::class);
+            $obj = TourBookingPage::get()->setUseCache(true)->first();
             if ($obj) {
                 return $obj->Link($action);
             }

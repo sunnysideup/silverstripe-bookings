@@ -2,13 +2,11 @@
 
 namespace Sunnysideup\Bookings\Model;
 
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\FieldType\DBField;
 use Sunnysideup\Bookings\Search\TourTimesToApplyForCertainDayFilter;
-use Sunnysideup\Bookings\Tasks\TourBuilder;
 
 /**
  * Class \Sunnysideup\Bookings\Model\DateInfo
@@ -164,7 +162,7 @@ class DateInfo extends TourBaseClass
      */
     public static function best_match_for_date($dateTS)
     {
-        $dateInfos = DateInfo::get()->exclude(['Archived' => 1])->sort('SortOrder', 'DESC');
+        $dateInfos = DateInfo::get()->exclude(['Archived' => 1])->sort(['SortOrder' => 'DESC']);
         foreach ($dateInfos as $dateInfo) {
             //archive ...
             // $dateInfo->write();
@@ -181,7 +179,7 @@ class DateInfo extends TourBaseClass
         return _t('DateInfo.SINGULAR_NAME', 'Tour Date - Info and Rules');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('DateInfo.PLURAL_NAME', 'Tour Dates - Info and Rules');
     }
