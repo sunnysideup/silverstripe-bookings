@@ -7,6 +7,7 @@ use SilverStripe\Control\Email\Email;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\BuildTask;
+use Symfony\Component\Console\Input\InputInterface;
 
 use SilverStripe\Model\List\ArrayList;
 
@@ -20,23 +21,22 @@ class YearlyTourReport extends MonthlyTourReport
     /**
      * @var string
      */
-    private static $segment = 'yearlytourreport';
+    private static string $commandName = 'yearlytourreport';
 
     /**
      * @var string
      */
-    protected $title = 'Yearly Tour Report';
+    protected string $title = 'Yearly Tour Report';
 
     /**
      * @var string
      */
-    protected $description = 'Generates Yearly Tour Report';
+    protected static string $description = 'Generates Yearly Tour Report';
 
-    public function setStartAndEndDate(?HTTPRequest $request = null)
+    public function setStartAndEndDate(?InputInterface $input = null)
     {
-        if ($request) {
-            $this->request = $request;
-            $year = $this->request->getVar('year') ?: date('Y');
+        if ($input) {
+            $year = (int) ($input->getOption('year') ?: date('Y'));
         } else {
             $year = date('Y');
         }

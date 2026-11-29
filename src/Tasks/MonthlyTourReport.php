@@ -8,6 +8,10 @@ use SilverStripe\Control\Email\Email;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 
 use SilverStripe\Model\List\ArrayList;
 
@@ -21,11 +25,11 @@ class MonthlyTourReport extends BuildTask
     /**
      * @var string
      */
-    private static $segment = 'monthlytourreport';
+    private static string $commandName = 'monthlytourreport';
 
-    protected $title = 'Monthly Tour Report';
+    protected string $title = 'Monthly Tour Report';
 
-    protected $description = '
+    protected static string $description = '
         Sends and email at the beginning of each month containing details of
         Tour data for the previous month.
         You can specify alternative dates using - ?yearmonth=2011-11';
@@ -34,16 +38,11 @@ class MonthlyTourReport extends BuildTask
     protected $endDate = '';
 
     /**
-     * @var null|HTTPRequest
-     */
-    protected $request = null;
-
-    /**
      * @return string e.g. /dev/tasks/MyTask-In-Full
      */
     public function Link(): string
     {
-        $link = $this->Config()->get('segment');
+        $link = $this->Config()->get('commandName');
         if (!$link) {
             $link = str_replace('\\', '-', static::class);
         }
@@ -52,17 +51,24 @@ class MonthlyTourReport extends BuildTask
     }
 
 
+    public function getOptions(): array
+    {
+        return [
+            new InputOption('action', null, InputOption::VALUE_REQUIRED, 'view or email'),
+            new InputOption('yearmonth', null, InputOption::VALUE_REQUIRED, 'e.g. 2011-11'),
+            new InputOption('year', null, InputOption::VALUE_REQUIRED, 'e.g. 2011'),
+            new InputOption('from', null, InputOption::VALUE_REQUIRED, 'e.g. 2011-11-23'),
+            new InputOption('until', null, InputOption::VALUE_REQUIRED, 'e.g. 2012-07-23'),
+        ];
+    }
+
     /**
      * {@inheritDoc}
      */
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
-
-        $this->setStartAndEndDate($request);
-        $type = '';
-        if ($request) {
-            $type = $request->getVar('action');
-        }
+        $this->setStartAndEndDate($input);
+        $type = (string) $input->getOption('action');
         if (!$type) {
             if (Director::is_cli()) {
                 $type = 'email';
@@ -82,15 +88,16 @@ class MonthlyTourReport extends BuildTask
             default:
                 echo 'Please specify an action.';
         }
+
+        return Command::SUCCESS;
     }
 
-    public function setStartAndEndDate(?HTTPRequest $request = null)
+    public function setStartAndEndDate(?InputInterface $input = null)
     {
         $monthStart = null;
         $monthEnd = null;
-        if ($request) {
-            $this->request = $request;
-            $yearMonth = $this->request->getVar('yearmonth') ?: date('Y-m');
+        if ($input) {
+            $yearMonth = $input->getOption('yearmonth') ?: date('Y-m');
             if ($yearMonth) {
                 $monthTs = strtotime((string) $yearMonth . '-01');
                 $monthStart = new DateTime(date('Y-m-d', $monthTs));

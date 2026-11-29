@@ -3,6 +3,9 @@
 namespace Sunnysideup\Bookings\Tasks;
 
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\ORM\DB;
 use Sunnysideup\Bookings\Model\DateInfo;
 use Sunnysideup\Bookings\Model\Tour;
@@ -10,18 +13,20 @@ use Sunnysideup\Bookings\Model\TourBookingSettings;
 
 class TourBuilder extends BuildTask
 {
-    protected $title = 'Tour Builder';
+    protected string $title = 'Tour Builder';
 
-    protected $description = 'Creates tours for the a number of days in the future';
+    protected static string $description = 'Creates tours for the a number of days in the future';
+
+    private static string $commandName = 'TourBuilder';
 
     private static $number_of_days_in_the_future = 70;
 
     public function Link()
     {
-        return '/dev/tasks/' . str_replace('\\', '-', static::class);
+        return '/dev/tasks/' . (static::config()->get('commandName') ?: str_replace('\\', '-', static::class));
     }
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         ini_set('max_execution_time', 300);
         $today = strtotime('today');
@@ -76,6 +81,8 @@ class TourBuilder extends BuildTask
             }
         }
         echo '<hr /><hr /><hr /><hr />END <hr /><hr /><hr /><hr />';
+
+        return Command::SUCCESS;
     }
 
     public function getNumberOfDaysInFuture()
