@@ -4,7 +4,6 @@ namespace Sunnysideup\Bookings\Pages;
 
 use Page;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Forms\TextareaField;
 use SilverStripe\ORM\DataObject;
 
 /**
@@ -55,21 +54,24 @@ class TourBookingPage extends Page
     public function getCMSFields()
     {
         $fields = parent::getCMSFields();
-        $fields->addFieldsToTab(
-            'Root.Messages',
-            [
-                TextareaField::create(
-                    'OnLocationCheckinMessage',
-                    'Checkin Message on location'
-                )
-                    ->setDescription('e.g. Complete the form below to check in for your tour.'),
-                TextareaField::create(
-                    'NotOnLocationCheckinMessage',
-                    'Checkin Message NOT on location'
-                )
-                    ->setDescription('e.g. You can only check-in on location usign our amazing wifi. Please make your way ...'),
-            ]
-        );
+        $onLocation = $fields->dataFieldByName('OnLocationCheckinMessage');
+        if ($onLocation) {
+            $fields->addFieldToTab(
+                'Root.Messages',
+                $onLocation
+                    ->setTitle('Checkin Message on location')
+                    ->setDescription('e.g. Complete the form below to check in for your tour.')
+            );
+        }
+        $notOnLocation = $fields->dataFieldByName('NotOnLocationCheckinMessage');
+        if ($notOnLocation) {
+            $fields->addFieldToTab(
+                'Root.Messages',
+                $notOnLocation
+                    ->setTitle('Checkin Message NOT on location')
+                    ->setDescription('e.g. You can only check-in on location usign our amazing wifi. Please make your way ...')
+            );
+        }
 
         return $fields;
     }
