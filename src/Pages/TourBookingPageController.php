@@ -495,6 +495,9 @@ class TourBookingPageController extends PageController
     public function confirmonecheckin($request)
     {
         $booking = Booking::get()->byID((int) $request->getVar('id'));
+        if (! $booking) {
+            return $this->httpError(404, 'Booking not found');
+        }
         $booking->HasArrived = Convert::raw2sql($request->getVar('arrived'));
 
         return $booking->write();
