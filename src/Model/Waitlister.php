@@ -107,7 +107,7 @@ class Waitlister extends TourBaseClass
         return _t('Waitlister.SINGULAR_NAME', 'Waitlister');
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return _t('Waitlister.PLURAL_NAME', 'Waitlisters');
     }
@@ -176,8 +176,7 @@ class Waitlister extends TourBaseClass
                     'InitiatingEmail' => $this->InitiatingEmail,
                     'TourDate:GreaterThanOrEqual' => date('Y-m-d'),
                 ]
-            )
-            ->sort('TourDate', 'ASC')
+            )->sort(['TourDate' => 'ASC'])
         ;
     }
 

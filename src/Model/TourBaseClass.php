@@ -85,10 +85,10 @@ class TourBaseClass extends DataObject
                 $value = $this->{$field};
                 if (! $value) {
                     $fieldWithoutID = $field;
-                    if ('ID' === substr((string) $fieldWithoutID, -2)) {
+                    if (str_ends_with((string) $fieldWithoutID, 'ID')) {
                         $fieldWithoutID = substr((string) $fieldWithoutID, 0, -2);
                     }
-                    $myName = isset($fieldLabels[$fieldWithoutID]) ? $fieldLabels[$fieldWithoutID] : $fieldWithoutID;
+                    $myName = $fieldLabels[$fieldWithoutID] ?? $fieldWithoutID;
                     $result->addError(
                         _t(
                             'Booking.' . $field . '_REQUIRED',
@@ -201,9 +201,7 @@ class TourBaseClass extends DataObject
         if ($rightFieldDescriptions) {
             foreach ($rightFieldDescriptions as $field => $desc) {
                 $formField = $fields->DataFieldByName($field);
-                if (null === $formField) {
-                    $formField = $fields->DataFieldByName($field . 'ID');
-                }
+                $formField ??= $fields->DataFieldByName($field . 'ID');
                 if (null !== $formField) {
                     $formField->setDescription($desc);
                 }

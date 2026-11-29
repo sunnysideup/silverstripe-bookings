@@ -1,20 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Bookings\Tasks;
 
-use SilverStripe\Control\Director;
-use SilverStripe\Control\Email\Email;
-use SilverStripe\Control\HTTPRequest;
-use SilverStripe\Core\Config\Config;
-use SilverStripe\Dev\BuildTask;
 use Symfony\Component\Console\Input\InputInterface;
-
-use SilverStripe\Model\List\ArrayList;
-
-use SilverStripe\Model\Data\ArrayData;
-use Sunnysideup\Bookings\Model\Tour;
-use Sunnysideup\Bookings\Model\TourBookingSettings;
-use Sunnysideup\Geoip\Geoip;
 
 class AnyDateTourReport extends MonthlyTourReport
 {
@@ -23,6 +13,7 @@ class AnyDateTourReport extends MonthlyTourReport
      * @var string
      */
     private static string $commandName = 'anydaytourreport';
+
     /**
      * @var string
      */
@@ -35,7 +26,7 @@ class AnyDateTourReport extends MonthlyTourReport
 
     public function setStartAndEndDate(?InputInterface $input = null)
     {
-        if ($input) {
+        if ($input instanceof InputInterface) {
             $this->startDate = $input->getOption('from') ?: date('Y-m-d');
             $this->endDate = $input->getOption('until') ?: date('Y-m-d');
         } else {

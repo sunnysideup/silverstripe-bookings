@@ -12,8 +12,6 @@ use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\ORM\DataList;
 use SilverStripe\Security\Permission;
 use SilverStripe\Security\Security;
-
-use SilverStripe\Model\Data\ArrayData;
 use SilverStripe\View\Requirements;
 use Sunnysideup\Bookings\Cms\TourBookingsAdmin;
 use Sunnysideup\Bookings\Forms\SelfCheckInForm;
@@ -369,7 +367,7 @@ class TourBookingPageController extends PageController
     {
         $settings = TourBookingSettings::inst();
 
-        return (isset($settings->WaitlistSuccessMessage) ? $settings->WaitlistSuccessMessage : null);
+        return ($settings->WaitlistSuccessMessage ?? null);
     }
 
     public function calendar($request)
@@ -386,6 +384,7 @@ class TourBookingPageController extends PageController
         echo '
             Sorry you don\'t have the required permissions to access this area,
             please login with the right credentials. <a href="/Security/logout">LOG OUT NOW?</a>';
+        return null;
     }
 
     public function all($request)
@@ -683,7 +682,7 @@ class TourBookingPageController extends PageController
 
         if (isset($settings->BookingTimeCutOff) && $settings->BookingTimeCutOff) {
             $time  = date("Y-m-d H:i:s", strtotime("-" . (int)$settings->BookingTimeCutOff . " minutes"));
-            $tours = $tours->where('TIMESTAMP("Date", "StartTime") > TIMESTAMP(\'' . $time . '\')');
+            $tours = $tours->where('TIMESTAMP("Date", "StartTime") > TIMESTAMP(\'' . $time . "')");
         }
 
         $myTourID = 0;
@@ -705,9 +704,7 @@ class TourBookingPageController extends PageController
                 $availability = 'Unavailable';
                 $isAvailable = false;
             }
-            if (!isset($finalArray[$tour->ID])) {
-                $finalArray[$tour->ID] = ArrayList::create();
-            }
+            $finalArray[$tour->ID] ??= ArrayList::create();
             $tour->Availability = $availability;
             $tour->IsAvailable = $isAvailable;
             $finalArrayList->push($tour);

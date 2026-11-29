@@ -93,7 +93,7 @@ class CloseAction extends Handler
     public function close(HTTPRequest $request)
     {
         $records = $this->getRecords();
-        $response = new HTTPBulkToolsResponse(true, $this->gridField);
+        $response = HTTPBulkToolsResponse::create(true, $this->gridField);
 
         try {
             foreach ($records as $record) {

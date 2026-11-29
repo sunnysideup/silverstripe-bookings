@@ -2,7 +2,6 @@
 
 namespace Sunnysideup\Bookings\Api;
 
-use SilverStripe\ORM\DataObject;
 use Sunnysideup\Bookings\Model\Booking;
 use Sunnysideup\Bookings\Model\Waitlister;
 use SunnySideUp\EmailReminder\Api\EmailReminderReplacerClassBase;
