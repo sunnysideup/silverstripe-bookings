@@ -19,9 +19,9 @@
     }
   ],
   "require": {
-    "silverstripe/recipe-cms": "^5",
-    "dynamic/silverstripe-country-dropdown-field": "^2.0",
-    "colymba/gridfield-bulk-editing-tools": "^4.0",
+    "silverstripe/recipe-cms": "^6.0",
+    "dynamic/silverstripe-country-dropdown-field": "^3.0",
+    "colymba/gridfield-bulk-editing-tools": "^5.0",
     "sunnysideup/permission_provider": "dev-main",
     "sunnysideup/google-calendar-interface": "dev-main",
     "sunnysideup/email_reminder": "dev-main",
