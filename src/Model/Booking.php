@@ -17,14 +17,6 @@ use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\NumericField;
 use SilverStripe\Forms\ReadonlyField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\Forms\RequiredFields
-  * NEW: SilverStripe\Forms\RequiredFieldsValidator ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\Forms\RequiredFields - renamed to RequiredFieldsValidator. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataList;
@@ -583,13 +575,13 @@ class Booking extends TourBaseClass
     /**
      * Validation for the front end.
      *
-     * @return RequiredFields
+     * @return RequiredFieldsValidator
      */
     public function getFrontEndValidator()
     {
         $fields = Config::inst()->get(Booking::class, 'required_fields');
 
-        return RequiredFields::create($fields);
+        return RequiredFieldsValidator::create($fields);
     }
 
     /**

@@ -6,14 +6,6 @@ use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\EmailField;
 use SilverStripe\Forms\ReadonlyField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\Forms\RequiredFields
-  * NEW: SilverStripe\Forms\RequiredFieldsValidator ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\Forms\RequiredFields - renamed to RequiredFieldsValidator. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\Bookings\Forms\Fields\TourDateFilterField;
@@ -167,13 +159,13 @@ class Waitlister extends TourBaseClass
     /**
      * Validation for the front end.
      *
-     * @return RequiredFields
+     * @return RequiredFieldsValidator
      */
     public function getFrontEndValidator()
     {
         $fields = Config::inst()->get(Waitlister::class, 'required_fields');
 
-        return RequiredFields::create($fields);
+        return RequiredFieldsValidator::create($fields);
     }
 
     public function FutureWaitlistings()

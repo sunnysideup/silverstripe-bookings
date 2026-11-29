@@ -11,14 +11,6 @@ use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\OptionsetField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\Forms\RequiredFields
-  * NEW: SilverStripe\Forms\RequiredFieldsValidator ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\Forms\RequiredFields - renamed to RequiredFieldsValidator. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\Bookings\Model\Booking;
@@ -64,7 +56,7 @@ class SelfCheckInForm extends Form
             $actions = FieldList::create();
         }
 
-        $validator = new RequiredFields(['TodaysTours']);
+        $validator = new RequiredFieldsValidator(['TodaysTours']);
 
         parent::__construct($controller, $name, $fieldList, $actions, $validator);
 

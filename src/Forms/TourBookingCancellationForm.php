@@ -12,14 +12,6 @@ use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\HiddenField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\Forms\RequiredFields
-  * NEW: SilverStripe\Forms\RequiredFieldsValidator ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\Forms\RequiredFields - renamed to RequiredFieldsValidator. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Forms\RequiredFieldsValidator;
 use Sunnysideup\Bookings\Model\Booking;
 use Sunnysideup\Bookings\Model\TourBookingSettings;
@@ -49,7 +41,7 @@ class TourBookingCancellationForm extends Form
             )
         );
 
-        $validator = new RequiredFields(['BookingCode', 'ConfirmCancellation', 'ConfirmingEmail']);
+        $validator = new RequiredFieldsValidator(['BookingCode', 'ConfirmCancellation', 'ConfirmingEmail']);
 
         parent::__construct($controller, $name, $fieldList, $actions, $validator);
 
