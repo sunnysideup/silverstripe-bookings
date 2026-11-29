@@ -16,7 +16,8 @@ use SilverStripe\Forms\HiddenField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\NumericField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\RequiredFields;
+
+use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\FieldType\DBField;
@@ -574,13 +575,13 @@ class Booking extends TourBaseClass
     /**
      * Validation for the front end.
      *
-     * @return RequiredFields
+     * @return RequiredFieldsValidator
      */
     public function getFrontEndValidator()
     {
         $fields = Config::inst()->get(Booking::class, 'required_fields');
 
-        return RequiredFields::create($fields);
+        return RequiredFieldsValidator::create($fields);
     }
 
     /**

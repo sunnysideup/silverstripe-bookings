@@ -5,7 +5,8 @@ namespace Sunnysideup\Bookings\Model;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\EmailField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\RequiredFields;
+
+use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\Bookings\Forms\Fields\TourDateFilterField;
 use Sunnysideup\Bookings\Search\TourDateFilter;
@@ -158,13 +159,13 @@ class Waitlister extends TourBaseClass
     /**
      * Validation for the front end.
      *
-     * @return RequiredFields
+     * @return RequiredFieldsValidator
      */
     public function getFrontEndValidator()
     {
         $fields = Config::inst()->get(Waitlister::class, 'required_fields');
 
-        return RequiredFields::create($fields);
+        return RequiredFieldsValidator::create($fields);
     }
 
     public function FutureWaitlistings()

@@ -6,10 +6,12 @@ use SilverStripe\Control\Director;
 use SilverStripe\Forms\GridField\GridFieldButtonRow;
 use SilverStripe\Forms\GridField\GridFieldExportButton;
 use SilverStripe\Forms\GridField\GridFieldPrintButton;
-use SilverStripe\ORM\ArrayList;
+
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\ORM\DB;
 use SilverStripe\Reports\Report;
-use SilverStripe\View\ArrayData;
+
+use SilverStripe\Model\Data\ArrayData;
 use SilverStripe\ORM\Queries\SQLSelect;
 use Sunnysideup\Bookings\Tasks\MonthlyTourReport;
 use Sunnysideup\Bookings\Tasks\YearlyTourReport as YearlyTourReportTask;

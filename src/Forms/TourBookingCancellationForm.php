@@ -11,7 +11,8 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\HiddenField;
-use SilverStripe\Forms\RequiredFields;
+
+use SilverStripe\Forms\RequiredFieldsValidator;
 use Sunnysideup\Bookings\Model\Booking;
 use Sunnysideup\Bookings\Model\TourBookingSettings;
 
@@ -40,7 +41,7 @@ class TourBookingCancellationForm extends Form
             )
         );
 
-        $validator = new RequiredFields(['BookingCode', 'ConfirmCancellation', 'ConfirmingEmail']);
+        $validator = new RequiredFieldsValidator(['BookingCode', 'ConfirmCancellation', 'ConfirmingEmail']);
 
         parent::__construct($controller, $name, $fieldList, $actions, $validator);
 

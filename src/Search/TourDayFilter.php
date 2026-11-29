@@ -12,7 +12,7 @@ class TourDayFilter extends ExactMatchFilter
      */
     public function apply(DataQuery $query)
     {
-        $value = $this->getValue();
+        $value = (int) $this->getValue();
         if ($value) {
             $query->where('DAYOFWEEK("Date") = ' . $value . '');
         }

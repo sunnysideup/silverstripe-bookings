@@ -10,7 +10,8 @@ use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\OptionsetField;
-use SilverStripe\Forms\RequiredFields;
+
+use SilverStripe\Forms\RequiredFieldsValidator;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\Bookings\Model\Booking;
 use Sunnysideup\Bookings\Model\Tour;
@@ -55,7 +56,7 @@ class SelfCheckInForm extends Form
             $actions = FieldList::create();
         }
 
-        $validator = new RequiredFields(['TodaysTours']);
+        $validator = new RequiredFieldsValidator(['TodaysTours']);
 
         parent::__construct($controller, $name, $fieldList, $actions, $validator);
 
