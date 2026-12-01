@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\Bookings\Model;
 
+use SilverStripe\Core\Validation\ValidationResult;
 use Dynamic\CountryDropdownField\Fields\CountryDropdownField;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
@@ -288,7 +289,7 @@ class Booking extends TourBaseClass
     //## write Section
     //######################
 
-    public function validate()
+    public function validate(): ValidationResult
     {
         $result = parent::validate();
         //check for other bookings with same email ....

@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\Bookings\Model;
 
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\FieldList;
@@ -74,7 +75,7 @@ class TourBaseClass extends DataObject
     //## write Section
     //######################
 
-    public function validate()
+    public function validate(): ValidationResult
     {
         $result = parent::validate();
         $fieldLabels = $this->FieldLabels();
