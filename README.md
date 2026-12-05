@@ -8,13 +8,13 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/bookings/d/monthly)](https://packagist.org/packages/sunnysideup/bookings)
 
 
-## Documentation
+## TL;DR
 
+ - To be completed
 
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/bookings/classes.xhtml)
+### Outstanding issues (Silverstripe 6 review)
+- src/Tasks/*.php: tasks still use echo / DB::alteration_message instead of PolyOutput; test output and links (MontlyTourReportLinks, YearlyTourReportLinks) against new commandName URLs - minor.
+- composer.json: sunnysideup/* dependencies on dev-main; SS6 compatibility not verified - minor.
 
 
 ## Requirements
